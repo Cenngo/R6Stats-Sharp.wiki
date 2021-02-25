@@ -1,0 +1,3 @@
+Data structure exposed by this library is mostly the as the original response from the API with some minor changes to improve usability. You can learn more about this library's data structure from the [reference documentation](https://cenngo.github.io/R6Stats-Sharp/api/R6Stats.html).
+
+Or alternatively, you can check out the reference API client written by R6Stats from their [repository](https://github.com/R6Stats/r6stats-node)
