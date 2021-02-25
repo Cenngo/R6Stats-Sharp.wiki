@@ -122,3 +122,19 @@ if(response.IsSuccessful){
      var first = leaderboard[0];
 }
 ```
+
+A leaderboard's top 10 can be access from the `Top10` property of the `Leaderboard`. This class also features indexers for both integer and string. String indexer can be used to search for a player safely.(This indexer is not case sensitive). It yields the search players information if the search was successful, else it returns null.
+ex.
+
+```csharp
+var response = await client.GetLeaderboard(Platform.PC);
+if(response.IsSuccessful){
+     var leaderboard = response.Payload;
+
+     // Player Search for "Ddot."
+     var player = leaderboard["ddot."];
+     if(player != null){
+          // do stuff
+     }
+}
+```
