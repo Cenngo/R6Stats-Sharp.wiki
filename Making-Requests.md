@@ -22,11 +22,13 @@ else{
 ```
 
 ---
+---
 
 ### Generic Stats
 Generic stats contains the general information about a player like; player's past aliases, stats for different gamemodes, stats for different queue types (ie. ranked, casual...), total distance travelled, total number of DBNOs... etc. 
 Although this type of response contains the overall stats for ranked queue, it does not contain the current rank information. To get current/past rank information refer to [Seasonal Stats](#seasonal-stats)
 
+---
 ### Seasonal Stats
 Seasonal Stats contains the ranked information for every season the player participated in. Current and past ranked data be obtained using this request type. 
 
@@ -60,6 +62,7 @@ if(response.IsSuccessful){
 }
 ```
 
+---
 ### Operator Stats
 Operator Stats include the detaied information about operators. The stats are ranging from the total kills the player scored with the operator to the number of times the player used the operators special ability. Operator data is stored in a `IReadOnlyDictionary<string, OperatorStat>` and every operator is keyed with its name.
 ex.
@@ -71,5 +74,6 @@ if(response.IsSuccessful){
 }
 ```
 
+---
 ### Weapon Stats
 
