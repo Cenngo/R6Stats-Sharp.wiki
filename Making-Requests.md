@@ -64,16 +64,61 @@ if(response.IsSuccessful){
 
 ---
 ### Operator Stats
-Operator Stats include the detaied information about operators. The stats are ranging from the total kills the player scored with the operator to the number of times the player used the operators special ability. Operator data is stored in a `IReadOnlyDictionary<string, OperatorStat>` and every operator is keyed with its name.
+Operator Stats include the detaied information about operators. The stats are ranging from the total kills the player scored with the operator to the number of times the player used the operators special ability. Operator data is stored in a `IReadOnlyDictionary<string, OperatorStat>` and every operator is keyed with its name. Every operator name is normalized to only feature lower case letters and '_' instead of spaces.
 ex.
 
 ```csharp
 var response = await client.GetOperatorStats("<username>", Platform.PC);
 if(response.IsSuccessful){
-     var sledge = response.Payload.Operators["Sledge"];
+     var sledge = response.Payload.Operators["sledge"];
 }
 ```
 
 ---
 ### Weapon Stats
+Weapon Stats include game statistics for every individual weapon in the game, number of kills scored with a weapon, Headshot percetage...
+Every weapon data is stored in a `IReadOnlyDictionary<string, WeaponStat>` with its name as the key. Every weapon name is normalized to only feature lower case letters and '_' instead of spaces.
+ex.
 
+```csharp
+var response = await client.GetWeaponStats("<username>", Platform.PC);
+if(response.IsSuccessful){
+     var l85a2 = response.Payload.Weapons["l85a2"];
+}
+```
+
+In general if you are not looking for a specific weapon data, an use case like the following example will be much more usefull,
+
+```csharp
+var response = await client.GetWeaponStats("<username>", Platform.PC);
+if(response.IsSuccessful){
+     var highestKillCount = stats.Payload.Weapons.OrderBy(x => x.Value.Kills).ElementAt(0).Key;
+     Console.WriteLine($"{response.Payload.Username}'s got the most kills with {highestKillCount}");
+}
+```
+
+---
+### Weapon Category Stats
+Weapon Category Stats store the game statistics for every weapon category, like "Assault Riffle", "Submachine Gun"...
+Every weapon category is stored in a `IReadOnlyDictionary<string, WeaponCategoryStat>` and keyed with its name. Every weapon category name is normalized to only feature lower case letters and '_' instead of spaces.
+
+```csharp
+var response = await client.GetWeaponStats("<username>", Platform.PC);
+if(response.IsSuccessful){
+     var assaultRifle = response.Payload.WeaponCategories["assault_rifle"];
+}
+```
+
+---
+### Leaderboard
+Leaderboards are, as you can guess, feature the top players in every platform of the game. You can request different platform leaderboard by changing the platform parameter of the `GetLeaderboard()` method. Every request yields a custom `Leaderboard` class which is a readonly `IEnumerable<LeaderboardSlot>` in its basis. Player information is stored with the same order as the leaderboard data starting from the first place.
+
+```csharp
+var response = await client.GetLeaderboard(Platform.PC);
+if(response.IsSuccessful){
+     var leaderboard = response.Payload;
+
+     // first person on the leaderboard
+     var first = leaderboard[0];
+}
+```
