@@ -30,11 +30,11 @@ Although this type of response contains the overall stats for ranked queue, it d
 ### Seasonal Stats
 Seasonal Stats contains the ranked information for every season the player participated in. Current and past ranked data be obtained using this request type. 
 
-Currently the API returns the seasonal stats for the different regions(NA, EU, AS) seperatly but since the unification of the regions, all the ranked data for all of the regions are indentical and any of them can be used to get the same data.
+The API returns the seasonal stats seperatly with their respective region. Although the ranked data has been unified since the "Shadow Legacy", because the past season data was stored seperatly this kind of response is necessary to get the true game information for the older seasons. With that said, if you are only concerned with the recent season datas, you can use whatever region data you want.
 
-This will be changed in the next build of the library and I advise you not to implement the concrete class in your project for this reason. Use `IRankedData` whereever possible.
+The API returns all of the available versions of the player's ranked data, current and past. This data is parsed into a `Dictionary<DateTime, RegionStat>`. Every version is keyed with their respective time stampt, representing the Date/Time when it was synced to the database. 
 
-Current ranked data can be access through `CurrentRankedData` property in the seasonal stats.  
+For accessing the current ranked data, the library has a built in method which retrieves the most recent version of the NA region(which is currently identical to EU and AS). Current ranked data can be access through `CurrentRankedData` property in the seasonal stats.  
 
 ```csharp
 var response = await client.GetSeasonalStats("<username>", Platform.PC);
@@ -46,8 +46,30 @@ if(response.IsSuccessful){
 The past seasons are included in `SeasonalStats` and keyed with their corresponding season's name. Then you can just get the ranked data from any one of the regions,
 
 ```csharp
-var season = response.Payload.SeasonalStats["Neon Dawn"];
-IRankedData rankedData = season.Regions[0];
+var response = await client.GetSeasonalStats("<username>", Platform.PC);
+if(response.IsSuccessful){
+     // season data for Neon Dawn
+     var season = response.Payload.SeasonalStats["neon_dawn"];
+
+     // get the most recently synced data
+     var dataSync = season.Regions.NCSA.ElementAt(0).Values;
+     // time stampt of data sync
+     DateTime syncTime = dataSync.Key;
+     // stored player data
+     RegionStat data = dataSync.Value;
+}
 ```
 
 ### Operator Stats
+Operator Stats include the detaied information about operators. The stats are ranging from the total kills the player scored with the operator to the number of times the player used the operators special ability. Operator data is stored in a `IReadOnlyDictionary<string, OperatorStat>` and every operator is keyed with its name.
+ex.
+
+```csharp
+var response = await client.GetOperatorStats("<username>", Platform.PC);
+if(response.IsSuccessful){
+     var sledge = response.Payload.Operators["Sledge"];
+}
+```
+
+### Weapon Stats
+
