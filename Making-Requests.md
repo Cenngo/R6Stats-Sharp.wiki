@@ -32,7 +32,7 @@ Although this type of response contains the overall stats for ranked queue, it d
 ### Seasonal Stats
 Seasonal Stats contains the ranked information for every season the player participated in. Current and past ranked data be obtained using this request type. 
 
-The API returns the seasonal stats seperatly with their respective region. Although the ranked data has been unified since the "Shadow Legacy", because the past season data was stored seperatly this kind of response is necessary to get the true game information for the older seasons. With that said, if you are only concerned with the recent season datas, you can use whatever region data you want.
+The API returns the seasonal stats seperatly with their respective region. Although the ranked data has been unified since the "Shadow Legacy", because the past season data was stored seperatly this kind of response is necessary to get the true game information for the older seasons. With that said, if you are only concerned with the recent season datas, you can use whatever region data you want, they are all the same.
 
 The API returns all of the available versions of the player's ranked data, current and past. This data is parsed into a `Dictionary<DateTime, RegionStat>`. Every version is keyed with their respective time stampt, representing the Date/Time when it was synced to the database. 
 
