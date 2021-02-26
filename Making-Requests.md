@@ -22,7 +22,7 @@ else{
 ```
 
 ---
-_**Disclaimer**_: Currently there is no in-depth documentation provided by the R6Stats team for this API, the following text contains the information I infered by cross referencing the API response to some known data, hence there might be some inaccuracies or wrong informations. 
+_**Disclaimer**_: Currently there is no in-depth documentation provided by the R6Stats team for this API, the following text contains the information I infered by cross referencing the API response to some known data, hence there might be some inaccuracies. 
 
 ---
 
