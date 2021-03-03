@@ -36,7 +36,7 @@ Seasonal Stats contains the ranked information for every season the player parti
 
 The API returns the seasonal stats separatelywith their respective region. Although the ranked data has been unified since the "Shadow Legacy", because the past season data was stored seperatly this kind of response is necessary to get the true game information for the older seasons. With that said, if you are only concerned with the recent season datas, you can use whatever region data you want, they are all the same.
 
-The player information is synced to the database at some intervals and the API returns every save state thats is available in the database. This data is parsed into a `Dictionary<DateTime, RegionStat>`. Every version is keyed with their respective time stampt, representing the Date/Time the player stats were queried for. 
+The player information is synced to the database at some intervals and the API returns every save state thats is available in the database. This data is parsed into a `Dictionary<DateTime, RegionStat>`. Every version is keyed with their respective time stampt, representing the Date/Time the stats were queried at. 
 
 For accessing the current ranked data, the library has a built in method which retrieves the most recent version of the player data from the NA region(which is currently identical to EU and AS). Current ranked data can be accessed through `CurrentRankedData` property in the seasonal stats.  
 
