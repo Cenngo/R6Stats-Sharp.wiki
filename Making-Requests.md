@@ -66,7 +66,7 @@ if(response.IsSuccessful){
 
 ---
 ### Operator Stats
-Operator Stats include the detaied information about operators. The stats are ranging from the total kills the player scored with the operator to the number of times the player used the operators special ability. Operator data is stored in a `IReadOnlyDictionary<string, OperatorStat>` and every operator is keyed with its name. Every operator name is normalized to only feature lower case letters and '_' instead of spaces.
+Operator Stats include the detaied information about operators. The stats are ranging from the total kills the player scored with the operator to the number of times the player used the operators special ability. Operator data is stored in a `IReadOnlyDictionary<string, OperatorStat>` and every operator is keyed with its name. Every operator name is normalized to only feature lower case letters and '_' instead of spaces to make it easier to search.
 ex.
 
 ```csharp
@@ -75,11 +75,24 @@ if(response.IsSuccessful){
      var sledge = response.Payload.Operators["sledge"];
 }
 ```
+Every `OperatorStat` has an `IReadOnlyDictionary<string, int>` that stores operator abilities with the number activation times for the said ability. The following is the JSON eq. of the `OperatorAbilities`:
+```json
+"abilities": [
+                {
+                    "ability": "Gadgets jammed",
+                    "value": 315
+                },
+                {
+                    "ability": "Jammers deployed",
+                    "value": 673
+                }
+            ]
+```
 
 ---
 ### Weapon Stats
 Weapon Stats include game statistics for every individual weapon in the game, number of kills scored with a weapon, Headshot percetage...
-Every weapon data is stored in a `IReadOnlyDictionary<string, WeaponStat>` with its name as the key. Every weapon name is normalized to only feature lower case letters and '_' instead of spaces.
+Every weapon data is stored in a `IReadOnlyDictionary<string, WeaponStat>` with its name as the key. Every weapon name is normalized to only feature lower case letters and '_' instead of spaces to make it easier to search.
 ex.
 
 ```csharp
